@@ -4,8 +4,8 @@
   <name>hunter_se_gazebo_sim</name>
   <version>0.1.0</version>
   <description>AgileX Hunter SE simulator bringup (Gazebo Harmonic / gz-sim)</description>
-  <maintainer email="kikybakim@gmail.com">hakim</maintainer>
-  <license>Apache License 2.0</license>
+  <maintainer email="107037817+HakiBak@users.noreply.github.com">hakim</maintainer>
+  <license>BSD-3-Clause</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

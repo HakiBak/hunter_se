@@ -4,16 +4,17 @@
   <name>hunter_se_rl</name>
   <version>0.0.1</version>
   <description>Reinforcement Learning training package for Hunter SE robot</description>
-  <maintainer email="kikybakim@gmail.com">hakim</maintainer>
+  <maintainer email="107037817+HakiBak@users.noreply.github.com">hakim</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
   <depend>nav_msgs</depend>
   <depend>sensor_msgs</depend>
-  <depend>std_srvs</depend>
+  <depend>sensor_msgs_py</depend>
   <depend>visualization_msgs</depend>
   <depend>ros_gz_bridge</depend>
+  <depend>ros_gz_interfaces</depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

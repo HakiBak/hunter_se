@@ -41,6 +41,8 @@ def main():
     print(f"\n{'='*50}\nSUMMARY\n{'='*50}")
     print(f"Success: {successes}/{args.episodes} ({100*successes/args.episodes:.1f}%)")
     print(f"Collision: {collisions}/{args.episodes} ({100*collisions/args.episodes:.1f}%)")
+    timeouts = args.episodes - successes - collisions
+    print(f"Timeout: {timeouts}/{args.episodes} ({100*timeouts/args.episodes:.1f}%)")
     print(f"Avg reward: {np.mean(total_rewards):.2f} (+/- {np.std(total_rewards):.2f})")
 
     env.close()

@@ -92,7 +92,6 @@ class GazeboInterface(Node):
             with self.data_lock:
                 self.velodyne_data = process_point_cloud(points, self.environment_dim)
                 self.new_lidar_event.set()
-                print(f"LIDAR min: {min(self.velodyne_data):.2f}")
         except Exception as e:
             self.get_logger().warn(f'Error processing point cloud: {e}')
 

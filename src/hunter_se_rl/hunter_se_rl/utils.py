@@ -23,7 +23,7 @@ def process_point_cloud(points, num_bins=20):
 
     # Drop non-finite returns (inf/nan from beams that hit nothing) before any math
     finite = np.isfinite(x) & np.isfinite(y) & np.isfinite(z)
-    mask = finite & (z > -0.2)  # Filter ground (z≈-0.08 at 0.3m) but keep walls
+    mask = finite & (z > -0.2)  # Drop ground points (the LiDAR sits about 0.54 m above the floor)
 
 
     x, y, z = x[mask], y[mask], z[mask]

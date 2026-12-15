@@ -34,6 +34,7 @@
         <gazebo reference="velodyne_link">
             <sensor name="velodyne" type="gpu_lidar">
                 <topic>hunter_se/points</topic>
+                <gz_frame_id>velodyne_link</gz_frame_id>
                 <update_rate>10</update_rate>
                 <lidar>
                     <scan>

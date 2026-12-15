@@ -15,7 +15,6 @@ from .gazebo_interface import GazeboInterface
 
 GOAL_REACHED_DIST = 0.5
 COLLISION_DIST = 0.5  # Hunter SE front bumper reaches x=0.475 from lidar; obstacle in frontal contact reads ~0.47
-TIME_DELTA = 0.1 # modified from 0.1 to increase training time 
 MAX_LINEAR_VEL = 1.0   # < real top speed 1.33 m/s
 MAX_ANGULAR_VEL = 0.6  # feasible turn rate at speed given min radius ~1.8 m (real Ackermann limit)
 
@@ -100,7 +99,6 @@ class HunterSEEnv(gym.Env):
         min_laser = min(self.gazebo.get_velodyne_data(wait_for_fresh=False))
 
         collision = min_laser < COLLISION_DIST
-        print(f"STEP - min_laser: {min_laser:.3f}, collision: {collision}")
         reached_goal = distance < GOAL_REACHED_DIST
         truncated = self.episode_step >= self.max_episode_steps
         terminated = collision or reached_goal

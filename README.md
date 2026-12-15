@@ -19,14 +19,13 @@ physical Hunter SE robot.
 ```
 .
 ├── src/hunter_se_rl/                     # RL package (ament_python)
-│   └── hunter_se_rl/
-│       ├── hunter_se_env.py              # Gymnasium environment (HunterSEEnv)
-│       ├── gazebo_interface.py           # ROS 2 <-> Gazebo bridge (lidar, odom, cmd_vel, reset)
-│       ├── utils.py                      # point cloud -> 20 lidar bins, quaternion helpers
-│       ├── train_td3.py                  # training entry point
-│       └── test_policy.py                # evaluation entry point
-│   ├── launch/training.launch.py
-│   └── config/training_config.yaml
+│   ├── hunter_se_rl/
+│   │   ├── hunter_se_env.py              # Gymnasium environment (HunterSEEnv)
+│   │   ├── gazebo_interface.py           # ROS 2 <-> Gazebo bridge (lidar, odom, cmd_vel, reset)
+│   │   ├── utils.py                      # point cloud -> 20 lidar bins, quaternion helpers
+│   │   ├── train_td3.py                  # training entry point
+│   │   └── test_policy.py                # evaluation entry point
+│   └── launch/training.launch.py
 │
 ├── ugv_gazebo_sim/hunter_se/
 │   ├── hunter_se_description/            # URDF/xacro, meshes, 3D lidar, RViz config
@@ -44,12 +43,21 @@ physical Hunter SE robot.
 - **ROS 2 Jazzy**: sourced from `/opt/ros/jazzy`
 - **Gazebo Harmonic** with `ros_gz_sim` and `ros_gz_bridge`
 - **RViz2** (optional, for visualization)
+- `nav2_common` and `xacro`, used by the launch files
 - Python 3.12 with: `stable_baselines3`, `torch`, `gymnasium`, `numpy`
 
-Install the Python dependencies (system interpreter):
+Install the ROS dependencies from the workspace root:
 
 ```bash
-python3 -m pip install "stable-baselines3[extra]" gymnasium numpy
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths src ugv_gazebo_sim --ignore-src -r -y
+```
+
+Install the Python dependencies (Ubuntu 24.04 needs `--break-system-packages` to install
+into the system interpreter that ROS 2 uses):
+
+```bash
+python3 -m pip install --user --break-system-packages "stable-baselines3[extra]" gymnasium "numpy<2"
 ```
 
 ---
@@ -158,8 +166,13 @@ ros2 run hunter_se_rl train_td3 --timesteps 1000000 --save-dir ./models --log-di
 ```bash
 pkill -9 -f gazebo; pkill -9 -f "gz sim"; pkill -9 -f ros2; pkill -9 -f train_td3
 ```
+
 ---
 
 ## License
 
-MIT (see LICENSE). The robot model in `ugv_gazebo_sim` keeps its Apache 2.0 license.
+The code in `src/hunter_se_rl` is under the MIT license (see [LICENSE](LICENSE)).
+
+The robot model and meshes in `ugv_gazebo_sim` are adapted from AgileX Robotics'
+[ugv_gazebo_sim](https://github.com/agilexrobotics/ugv_gazebo_sim), whose packages are
+declared as BSD-3-Clause.
