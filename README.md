@@ -1,5 +1,9 @@
 # Hunter SE: TD3 Reinforcement Learning Navigation
 
+![Hunter SE reaching two goals in Gazebo](docs/demo.gif)
+
+*The trained policy steering the robot around obstacles to two goals in Gazebo (simulation running at about 8× real time).*
+
 Goal-directed, obstacle-avoiding navigation for the **Hunter SE** Ackermann robot,
 trained with **TD3** (Stable-Baselines3) in **Gazebo Harmonic** on **ROS 2 Jazzy**.
 
