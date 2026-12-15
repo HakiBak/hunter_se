@@ -9,7 +9,7 @@ trained with **TD3** (Stable-Baselines3) in **Gazebo Harmonic** on **ROS 2 Jazzy
 
 The learned policy maps a 24-dimensional observation (20 lidar distance bins + goal
 distance, heading error, and current linear/angular velocity) to a 2-dimensional
-velocity action. It is trained in simulation and intended for later transfer to the
+velocity action. It was trained in simulation and later deployed on the
 physical Hunter SE robot.
 
 ---
