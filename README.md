@@ -1,8 +1,8 @@
 # Hunter SE: TD3 Reinforcement Learning Navigation
 
-![Hunter SE reaching two goals in Gazebo](docs/demo.gif)
+![Hunter SE reaching three goals in Gazebo](docs/demo.gif)
 
-*The trained policy steering the robot around obstacles to two goals in Gazebo (simulation running at about 8× real time).*
+*The trained policy driving the robot around obstacles to three goals in a row. Left: LiDAR points and the goal (green dot) in RViz. Right: Gazebo. Shown at 5× speed.*
 
 Goal-directed, obstacle-avoiding navigation for the **Hunter SE** Ackermann robot,
 trained with **TD3** (Stable-Baselines3) in **Gazebo Harmonic** on **ROS 2 Jazzy**.
@@ -109,6 +109,32 @@ ros2 run hunter_se_rl test_policy --model ./models/best_model --episodes 10
 Each episode randomizes the start pose, goal, and obstacles, then drives the policy
 until it reaches the goal, collides, or times out. A summary of success / collision /
 timeout rates and average reward prints at the end.
+
+---
+
+## Results and limitations
+
+This project is still a work in progress. Results of `td3_final` over 50 test episodes in
+simulation, with 4 fixed and 4 randomly placed obstacles, and random start poses and goals:
+
+| Outcome | Episodes | Rate |
+|---|---|---|
+| Goal reached | 42 / 50 | 84% |
+| Collision | 3 / 50 | 6% |
+| Timeout | 5 / 50 | 10% |
+
+**Physical robot:** the policy was tested on the real Hunter SE with few obstacles.
+Scenes with many obstacles are not solved yet.
+
+**Main failure:** in some episodes the robot almost stops and stays there until the time
+limit. The action space has no reverse motion, so the robot cannot back away from an
+obstacle.
+
+**Next steps:**
+
+- allow the robot to reverse
+- revise the reward so that the policy does not stop
+- train and test with more obstacles
 
 ---
 
